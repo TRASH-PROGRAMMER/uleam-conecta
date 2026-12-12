@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- HEURÍSTICAS DE NIELSEN APLICADAS: H1 estado del sistema (progreso de lectura, filtros activos, contadores, toasts) · H2 lenguaje del usuario ·
+H3 control y libertad (Esc, quitar filtro, deshacer) · H4 consistencia (foco, botones, enlaces externos) · H5 prevención de errores (campos obligatorios, rangos) ·
+H6 reconocimiento (búsquedas rápidas, filtros visibles, guardadas) · H7 eficiencia (atajo "/", skip link) · H8 diseño minimalista (una sola animación de entrada) ·
+H9 errores claros (mensaje inline + resumen) · H10 ayuda (FAQ, pistas, notas de formulario). Accesibilidad: WCAG 2.2 AA. -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E20A13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E20A13'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3EU%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="description" content="Plataforma Integral de Empleo y Centro de Negocios de la Universidad Laica Eloy Alfaro de Manabí (ULEAM). Conecta talento con oportunidades e impulsa emprendimientos.">
+<title>ULEAM Empleo & Centro de Negocios | Plataforma Integral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS DE DISEÑO ULEAM
+   Paleta: #FEFEFE 79.6% | #E20A13 10.1% | #525252 3.8%
+           #D2BDB7 3.6% | #9E8888 2.6% | #8EBF12 0.2%
+   ============================================================ */
+:root{
+  --c-white:#FEFEFE;
+  --c-red:#E20A13;
+  --c-red-dark:#B30810;
+  --c-gray:#525252;
+  --c-gray-dark:#2A2A2A;
+  --c-sand:#D2BDB7;
+  --c-mauve:#9E8888;
+  --c-green:#8EBF12;
+  --c-green-dark:#6E9900;
+
+  --bg:var(--c-white);
+  --bg-soft:#FAF7F6;
+  --bg-card:#FFFFFF;
+  --ink:var(--c-gray-dark);
+  --ink-soft:var(--c-gray);
+  --ink-mute:#666666;
+  --line:#E9E2DF;
+  --line-strong:#D2BDB7;
+  --primary:var(--c-red);
+  --primary-dark:var(--c-red-dark);
+  --accent:var(--c-green);
+
+  --radius-sm:10px;
+  --radius:16px;
+  --radius-lg:24px;
+  --radius-xl:32px;
+
+  --shadow-1:0 1px 2px rgba(82,82,82,.06),0 1px 3px rgba(82,82,82,.04);
+  --shadow-2:0 6px 18px rgba(82,82,82,.08),0 2px 6px rgba(82,82,82,.05);
+  --shadow-3:0 18px 50px rgba(82,82,82,.12),0 6px 16px rgba(82,82,82,.06);
+  --shadow-red:0 10px 30px rgba(226,10,19,.28);
+
+  --container:1200px;
+  --font-base:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --font-head:'Manrope','Inter',system-ui,sans-serif;
+
+  --fs-2xs:.8rem;   /* 12 */
+  --fs-xs:.875rem;    /* 14 */
+  --fs-sm:1rem;       /* 16 */
+  --fs-md:1.125rem;   /* 18 */
+  --fs-lg:1.25rem;    /* 20 */
+  --fs-xl:1.5rem;     /* 24 */
+  --fs-2xl:2rem;      /* 32 */
+  --fs-3xl:2.5rem;    /* 40 */
+  --fs-4xl:clamp(2.4rem,5vw,3.8rem); /* hero */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --t-fast:.18s var(--ease);
+  --t-mid:.35s var(--ease);
+  --t-slow:.6s var(--ease);
+}
+
+/* Tamaño de fuente accesible (escalable vía panel) */
+html{font-size:16px;scroll-behavior:smooth;}
+html[data-fs="lg"]{font-size:18px}
+html[data-fs="xl"]{font-size:20px}
+
+/* Alto contraste */
+html[data-contrast="high"]{
+  --bg:#FFFFFF;--bg-soft:#FFFFFF;--bg-card:#FFFFFF;
+  --ink:#000000;--ink-soft:#000000;--ink-mute:#1A1A1A;
+  --line:#000000;--line-strong:#000000;
+  --primary:#9E0007;--primary-dark:#7A0005;
+}
+html[data-contrast="high"] .hero__glow,
+html[data-contrast="high"] .stat__ico,
+html[data-contrast="high"] .badge-soft{background:transparent!important;border:2px solid #000!important}
+
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:var(--font-base);color:var(--ink);background:var(--bg);
+  line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-size:var(--fs-sm);
+}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15;margin:0;letter-spacing:-.02em;color:var(--ink)}
+p{margin:0}
+a{color:var(--primary-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+button{font-family:inherit;cursor:pointer}
+ul{margin:0;padding:0;list-style:none}
+
+/* Skip link (accesibilidad WCAG 2.4.1) */
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:9999;
+  background:var(--primary);color:#fff;padding:.75rem 1.25rem;
+  border-radius:0 0 var(--radius-sm) 0;font-weight:700;
+}
+.skip:focus{left:0}
+
+/* Foco visible (WCAG 2.4.7) */
+:focus-visible{outline:3px solid var(--focus,#0B57D0);outline-offset:3px;border-radius:4px}
+
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+.container{max-width:var(--container);margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
+.section{padding-block:clamp(3rem,7vw,5.5rem)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:var(--fs-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--primary-dark);background:rgba(226,10,19,.08);
+  padding:.4rem .85rem;border-radius:999px;margin-bottom:1rem;
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.section__title{font-size:var(--fs-2xl);font-weight:800;max-width:24ch}
+.section__lead{color:var(--ink-soft);max-width:62ch;margin-top:.75rem;font-size:var(--fs-md)}
+.headline{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2.5rem;max-width:64ch}
+
+/* Botones */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  font-weight:700;font-size:var(--fs-sm);border:2px solid transparent;
+  padding:.8rem 1.4rem;border-radius:999px;transition:transform var(--t-fast),box-shadow var(--t-fast),background var(--t-fast),color var(--t-fast);
+  text-decoration:none;line-height:1;white-space:nowrap;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn--primary{background:var(--primary);color:#fff;box-shadow:var(--shadow-red)}
+.btn--primary:hover{background:var(--primary-dark);box-shadow:0 14px 36px rgba(226,10,19,.38)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn--ghost:hover{border-color:var(--primary);color:var(--primary)}
+.btn--light{background:#fff;color:var(--ink);box-shadow:var(--shadow-1)}
+.btn--light:hover{box-shadow:var(--shadow-2)}
+.btn--green{background:var(--c-green);color:#1a1a1a;box-shadow:0 10px 30px rgba(142,191,18,.3)}
+.btn--green:hover{background:#7DAA0E;color:#1a1a1a}
+.btn--block{width:100%}
+
+.badge{display:inline-flex;align-items:center;gap:.4rem;font-size:var(--fs-2xs);font-weight:700;padding:.3rem .65rem;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+.badge-soft{background:rgba(210,189,183,.32);color:#6b4f4a}
+.badge-green{background:rgba(142,191,18,.18);color:#4F7000}
+.badge-red{background:rgba(226,10,19,.1);color:var(--primary-dark)}
+.badge-live{background:var(--primary);color:#fff}
+.badge-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+
+/* ============================================================
+   TOPBAR (accesibilidad rápida)
+   ============================================================ */
+.topbar{background:var(--c-gray-dark);color:#dcdcdc;font-size:var(--fs-2xs);border-bottom:1px solid #000}
+.topbar__inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:36px;flex-wrap:wrap}
+.topbar__left{display:flex;align-items:center;gap:1rem}
+.topbar__left a{color:#dcdcdc}
+.topbar__left a:hover{color:#fff}
+.topbar__right{display:flex;align-items:center;gap:.5rem}
+.a11y-btn{
+  background:transparent;border:1px solid #555;color:#dcdcdc;
+  padding:.25rem .6rem;border-radius:999px;font-size:var(--fs-2xs);font-weight:600;
+  display:inline-flex;align-items:center;gap:.35rem;transition:all var(--t-fast);
+}
+.a11y-btn:hover,.a11y-btn[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+.header{position:sticky;top:0;z-index:60;background:rgba(254,254,254,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header__inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:72px}
+.brand{display:flex;align-items:center;gap:.7rem;color:var(--ink);font-weight:800;font-family:var(--font-head);font-size:var(--fs-md)}
+.brand:hover{text-decoration:none}
+.brand__mark{
+  width:42px;height:42px;border-radius:12px;background:var(--primary);
+  display:grid;place-items:center;color:#fff;font-weight:800;letter-spacing:-.04em;
+  box-shadow:var(--shadow-red);flex:none;font-size:1.05rem;
+}
+.brand__mark span{display:block;line-height:1}
+.brand__txt{display:flex;flex-direction:column;line-height:1.1}
+.brand__txt b{font-size:1rem}
+.brand__txt small{font-size:.68rem;color:var(--ink-soft);font-weight:600;letter-spacing:.02em}
+
+.nav{display:flex;align-items:center;gap:.25rem}
+.nav a{
+  color:var(--ink-soft);font-weight:600;font-size:var(--fs-sm);padding:.55rem .85rem;border-radius:999px;
+  transition:color var(--t-fast),background var(--t-fast);
+}
+.nav a:hover{color:var(--primary);background:rgba(226,10,19,.06);text-decoration:none}
+.nav a[aria-current="page"]{color:var(--primary);background:rgba(226,10,19,.1)}
+
+.header__cta{display:flex;align-items:center;gap:.5rem}
+.menu-toggle{display:none;background:transparent;border:1px solid var(--line-strong);border-radius:12px;padding:.5rem;color:var(--ink)}
+.menu-toggle svg{width:22px;height:22px}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;overflow:hidden;background:var(--bg-soft)}
+.hero__bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(60% 70% at 90% 10%, rgba(142,191,18,.10), transparent 60%),
+    radial-gradient(50% 60% at 0% 100%, rgba(226,10,19,.06), transparent 60%);
+}
+.hero__grid{
+  position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(70% 70% at 50% 35%,#000 30%,transparent 80%);
+          mask-image:radial-gradient(70% 70% at 50% 35%,#000 30%,transparent 80%);
+}
+.hero__inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center;padding-block:clamp(2.5rem,6vw,5rem)}
+.hero__badge{display:inline-flex;align-items:center;gap:.55rem;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-1);padding:.45rem .9rem;border-radius:999px;font-size:var(--fs-xs);font-weight:600;color:var(--ink-soft);margin-bottom:1.25rem}
+.hero__badge .dot{width:8px;height:8px;border-radius:50%;background:var(--c-green);box-shadow:0 0 0 4px rgba(142,191,18,.2)}
+.hero h1{font-size:var(--fs-4xl);font-weight:800}
+.hero h1 .hl{color:var(--primary);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.18em;background:rgba(142,191,18,.45);z-index:-1;border-radius:4px}
+.hero__desc{margin-top:1.1rem;color:var(--ink-soft);font-size:var(--fs-md);max-width:54ch}
+.hero__cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.hero__trust{display:flex;align-items:center;gap:1.25rem;margin-top:2rem;flex-wrap:wrap}
+.hero__trust .item{display:flex;align-items:center;gap:.5rem;font-size:var(--fs-xs);color:var(--ink-soft);font-weight:600}
+.hero__trust .item svg{width:20px;height:20px;color:var(--primary)}
+
+/* Tarjeta hero (mockup UI) */
+.hero__card{
+  position:relative;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-3);padding:1.25rem;overflow:hidden;
+}
+.hero__card::before{content:"";position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(226,10,19,.18),transparent 70%)}
+.hero__card h3{font-size:var(--fs-md);margin-bottom:1rem}
+.mc-search{display:flex;gap:.5rem;padding:.6rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-soft)}
+.mc-search input{flex:1;border:0;background:transparent;font-size:var(--fs-sm);color:var(--ink);outline:none}
+.mc-search .btn{padding:.6rem 1rem}
+.mc-list{margin-top:1rem;display:flex;flex-direction:column;gap:.6rem}
+.mc-job{display:flex;align-items:center;gap:.75rem;padding:.75rem;border:1px solid var(--line);border-radius:var(--radius-sm);transition:all var(--t-fast);background:#fff}
+.mc-job:hover{border-color:var(--primary);transform:translateX(4px);box-shadow:var(--shadow-1)}
+.mc-job__logo{width:38px;height:38px;border-radius:10px;background:var(--c-sand);display:grid;place-items:center;font-weight:800;color:#5a3f3b;flex:none;font-size:.85rem}
+.mc-job__info{flex:1;min-width:0}
+.mc-job__info b{display:block;font-size:var(--fs-sm);font-weight:700}
+.mc-job__info small{color:var(--ink-mute);font-size:var(--fs-2xs)}
+.mc-job__tag{font-size:var(--fs-2xs);font-weight:700;color:#4F7000;background:rgba(142,191,18,.14);padding:.25rem .55rem;border-radius:999px}
+
+/* ============================================================
+   STATS (contadores animados)
+   ============================================================ */
+.stats{background:var(--c-gray-dark);color:#fff;position:relative;overflow:hidden}
+.stats::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 100% 0%,rgba(226,10,19,.25),transparent 60%)}
+.stats__grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.stat{padding:1.5rem 0;border-left:3px solid var(--primary);padding-left:1.25rem}
+.stat__num{font-family:var(--font-head);font-size:var(--fs-3xl);font-weight:800;line-height:1;display:flex;align-items:baseline;gap:.2rem}
+.stat__num small{font-size:var(--fs-lg);color:var(--c-green)}
+.stat__lab{margin-top:.5rem;color:#b8b8b8;font-size:var(--fs-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+
+/* ============================================================
+   SERVICIOS CENTRO DE NEGOCIOS
+   ============================================================ */
+.services__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.service{
+  position:relative;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.75rem;transition:transform var(--t-mid),box-shadow var(--t-mid),border-color var(--t-mid);overflow:hidden;
+}
+.service::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(226,10,19,.0),rgba(226,10,19,.0));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity var(--t-mid)}
+.service:hover{transform:translateY(-6px);box-shadow:var(--shadow-2);border-color:var(--line-strong)}
+.service:hover::before{opacity:1;background:linear-gradient(135deg,var(--primary),var(--c-green))}
+.service__ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;margin-bottom:1.1rem;background:linear-gradient(135deg,rgba(226,10,19,.1),rgba(226,10,19,.04));color:var(--primary)}
+.service__ico svg{width:26px;height:26px}
+.service h3{font-size:var(--fs-lg);margin-bottom:.55rem}
+.service p{color:var(--ink-soft);font-size:var(--fs-sm)}
+.service__link{margin-top:1rem;display:inline-flex;align-items:center;gap:.35rem;color:var(--primary);font-weight:700;font-size:var(--fs-sm)}
+.service__link svg{width:16px;height:16px;transition:transform var(--t-fast)}
+.service:hover .service__link svg{transform:translateX(4px)}
+
+/* ============================================================
+   BOLSA DE EMPLEO
+   ============================================================ */
+.jobs{background:var(--bg-soft)}
+.jobs__layout{display:grid;grid-template-columns:280px 1fr;gap:1.75rem;align-items:start}
+.filters{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;
+  position:sticky;top:96px;
+}
+.filters h3{font-size:var(--fs-md);margin-bottom:.4rem}
+.filters__hint{font-size:var(--fs-xs);color:var(--ink-mute);margin-bottom:1.1rem}
+.filter-group{margin-bottom:1.25rem}
+.filter-group__lbl{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.6rem;display:block}
+.chip-group{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{
+  background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-soft);font-size:var(--fs-xs);font-weight:600;
+  padding:.4rem .75rem;border-radius:999px;transition:all var(--t-fast);
+}
+.chip:hover{border-color:var(--primary);color:var(--primary)}
+.chip[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.input-wrap{position:relative}
+.input-wrap svg{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--ink-mute);width:18px;height:18px}
+.input-wrap input{width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);padding:.65rem .85rem .65rem 2.4rem;font-size:var(--fs-sm);background:var(--bg-soft);color:var(--ink);transition:border-color var(--t-fast)}
+.input-wrap input:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(226,10,19,.12)}
+.filters__clear{margin-top:.5rem;background:transparent;border:0;color:var(--ink-soft);font-size:var(--fs-xs);font-weight:600;text-decoration:underline;padding:.4rem 0}
+.filters__clear:hover{color:var(--primary)}
+
+.jobs__main{min-width:0}
+.jobs__head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem;flex-wrap:wrap}
+.jobs__count b{color:var(--primary)}
+.sort{display:flex;align-items:center;gap:.5rem;font-size:var(--fs-xs);color:var(--ink-soft)}
+.sort select{border:1px solid var(--line);border-radius:999px;padding:.4rem 2rem .4rem .85rem;background:var(--bg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23525252' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .75rem center;font-size:var(--fs-xs);font-weight:600;color:var(--ink);appearance:none;cursor:pointer}
+
+.jobs__list{display:flex;flex-direction:column;gap:.85rem}
+.job{
+  display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;
+  background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.25rem;
+  transition:transform var(--t-fast),box-shadow var(--t-fast),border-color var(--t-fast);cursor:pointer;text-align:left;width:100%;
+}
+.job:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);border-color:var(--primary)}
+
+.job__logo{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--c-sand),#e8d8d3);display:grid;place-items:center;font-weight:800;color:#5a3f3b;font-size:1.1rem;flex:none}
+.job__info h3{font-size:var(--fs-md);margin-bottom:.3rem}
+.job__meta{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:var(--fs-xs);color:var(--ink-soft);align-items:center}
+.job__meta span{display:inline-flex;align-items:center;gap:.3rem}
+.job__meta svg{width:14px;height:14px;color:var(--ink-mute)}
+.job__salary{font-weight:800;color:#4F7000;font-family:var(--font-head)}
+.job__tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
+.job__tags .tag{font-size:var(--fs-2xs);font-weight:600;padding:.2rem .55rem;border-radius:999px;background:rgba(82,82,82,.07);color:var(--ink-soft)}
+.job__cta{display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;flex:none}
+.job__arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-soft);transition:all var(--t-fast)}
+.job:hover .job__arrow{background:var(--primary);color:#fff;border-color:var(--primary);transform:rotate(-45deg)}
+.job__date{font-size:var(--fs-2xs);color:var(--ink-mute)}
+
+.jobs__empty{padding:3rem 1rem;text-align:center;background:var(--bg-card);border:1px dashed var(--line-strong);border-radius:var(--radius)}
+.jobs__empty svg{width:48px;height:48px;color:var(--ink-mute);margin:0 auto .75rem}
+
+/* ============================================================
+   CÓMO FUNCIONA
+   ============================================================ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;counter-reset:step}
+.step{position:relative;padding:1.5rem;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius)}
+.step__num{
+  counter-increment:step;width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;
+  display:grid;place-items:center;font-family:var(--font-head);font-weight:800;font-size:1.1rem;margin-bottom:1rem;
+  box-shadow:var(--shadow-red);
+}
+.step__num::before{content:counter(step,decimal-leading-zero)}
+.step h3{font-size:var(--fs-md);margin-bottom:.4rem}
+.step p{color:var(--ink-soft);font-size:var(--fs-sm)}
+.step::after{content:"";position:absolute;top:50%;right:-.7rem;width:1.4rem;height:2px;background:var(--line-strong);transform:translateY(-50%)}
+.step:last-child::after{display:none}
+
+/* ============================================================
+   TESTIMONIOS
+   ============================================================ */
+.testi{background:var(--bg-soft)}
+.testi__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.testi-card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;position:relative}
+.testi-card::before{content:"\201C";position:absolute;top:-.5rem;left:1rem;font-size:4rem;font-family:Georgia,serif;color:var(--primary);opacity:.2;line-height:1}
+.testi-card__stars{color:#4F7000;font-size:var(--fs-md);margin-bottom:.75rem;letter-spacing:.1rem}
+.testi-card p{color:var(--ink);font-size:var(--fs-sm);margin-bottom:1.25rem}
+.testi-card__author{display:flex;align-items:center;gap:.75rem;border-top:1px solid var(--line);padding-top:1rem}
+.testi-card__avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--c-mauve),var(--c-sand));display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.testi-card__author b{display:block;font-size:var(--fs-sm)}
+.testi-card__author small{color:var(--ink-mute);font-size:var(--fs-xs)}
+
+/* ============================================================
+   FAQ (acordeón accesible)
+   ============================================================ */
+.faq{max-width:780px;margin-inline:auto}
+.faq-item{border:1px solid var(--line);border-radius:var(--radius-sm);margin-bottom:.75rem;background:var(--bg-card);overflow:hidden;transition:box-shadow var(--t-fast),border-color var(--t-fast)}
+.faq-item[open]{border-color:var(--primary);box-shadow:var(--shadow-1)}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:1.1rem 1.25rem;font-weight:700;font-size:var(--fs-md);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--ink);
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary svg{width:22px;height:22px;color:var(--primary);transition:transform var(--t-mid);flex:none}
+.faq-item[open] summary svg{transform:rotate(45deg)}
+.faq-item summary:hover{color:var(--primary)}
+.faq-item__body{padding:0 1.25rem 1.25rem;color:var(--ink-soft);font-size:var(--fs-sm)}
+.faq-item__body a{color:var(--primary-dark);font-weight:600}
+
+/* ============================================================
+   CTA FINAL
+   ============================================================ */
+.cta{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c-gray-dark),#3a3a3a);color:#fff;border-radius:var(--radius-xl);padding:clamp(2.5rem,6vw,4rem)}
+.cta::before{content:"";position:absolute;top:-50%;right:-10%;width:50%;height:200%;background:radial-gradient(circle,rgba(226,10,19,.35),transparent 60%)}
+.cta::after{content:"";position:absolute;bottom:-50%;left:-10%;width:50%;height:200%;background:radial-gradient(circle,rgba(142,191,18,.25),transparent 60%)}
+.cta__inner{position:relative;max-width:60ch}
+.cta h2{color:#fff;font-size:var(--fs-2xl);margin-bottom:1rem}
+.cta p{color:#dcdcdc;font-size:var(--fs-md);margin-bottom:1.75rem}
+.cta__actions{display:flex;flex-wrap:wrap;gap:.7rem}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{background:var(--c-gray-dark);color:#cfcfcf;padding-block:3rem 1.5rem}
+.footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;padding-bottom:2.5rem;border-bottom:1px solid #444}
+.footer__brand .brand{color:#fff}
+.footer__brand p{color:#a8a8a8;font-size:var(--fs-xs);margin-top:1rem;max-width:34ch}
+.footer__col h4{color:#fff;font-size:var(--fs-sm);margin-bottom:1rem;font-family:var(--font-base);font-weight:700}
+.footer__col a{color:#cfcfcf;font-size:var(--fs-xs);display:block;padding:.3rem 0}
+.footer__col a:hover{color:#fff;text-decoration:none;padding-left:.3rem}
+.footer__bottom{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1.5rem;flex-wrap:wrap;font-size:var(--fs-2xs);color:#a8a8a8}
+.footer__social{display:flex;gap:.5rem}
+.footer__social a{width:36px;height:36px;border-radius:50%;border:1px solid #555;display:grid;place-items:center;color:#cfcfcf;transition:all var(--t-fast)}
+.footer__social a:hover{background:var(--primary);border-color:var(--primary);color:#fff}
+.footer__social svg{width:16px;height:16px}
+
+/* ============================================================
+   MODAL (detalle de empleo)
+   ============================================================ */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(20,20,20,.55);backdrop-filter:blur(4px);z-index:100;
+  display:none;align-items:center;justify-content:center;padding:1rem;
+}
+.modal-backdrop[open]{display:flex;animation:fade .25s var(--ease)}
+.modal{
+  background:var(--bg-card);border-radius:var(--radius-lg);max-width:680px;width:100%;max-height:88vh;overflow-y:auto;
+  box-shadow:var(--shadow-3);animation:pop .3s var(--ease);
+}
+.modal__head{padding:1.5rem;border-bottom:1px solid var(--line);display:flex;gap:1rem;align-items:flex-start;position:sticky;top:0;background:var(--bg-card);border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.modal__logo{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--c-sand),#e8d8d3);display:grid;place-items:center;font-weight:800;color:#5a3f3b;font-size:1.4rem;flex:none}
+.modal__title h2{font-size:var(--fs-xl);margin-bottom:.25rem}
+.modal__title p{color:var(--ink-soft);font-size:var(--fs-sm)}
+.modal__close{position:absolute;top:1rem;right:1rem;background:var(--bg-soft);border:1px solid var(--line);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink-soft);transition:all var(--t-fast)}
+.modal__close:hover{background:var(--primary);color:#fff;border-color:var(--primary);transform:rotate(90deg)}
+.modal__body{padding:1.5rem}
+.modal__tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem}
+.modal__tags .tag{font-size:var(--fs-xs);font-weight:600;padding:.35rem .7rem;border-radius:999px;background:rgba(82,82,82,.07);color:var(--ink-soft)}
+.modal__meta{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-bottom:1.5rem;padding:1rem;background:var(--bg-soft);border-radius:var(--radius)}
+.modal__meta div small{display:block;color:var(--ink-mute);font-size:var(--fs-2xs);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.2rem}
+.modal__meta div b{font-size:var(--fs-sm);font-weight:700;color:var(--ink)}
+.modal__section{margin-bottom:1.5rem}
+.modal__section h3{font-size:var(--fs-md);margin-bottom:.6rem}
+.modal__section ul{padding-left:1.25rem;list-style:disc;color:var(--ink-soft);font-size:var(--fs-sm)}
+.modal__section ul li{margin-bottom:.4rem}
+.modal__foot{display:flex;gap:.6rem;flex-wrap:wrap;padding-top:1rem;border-top:1px solid var(--line)}
+
+/* ============================================================
+   TOAST (visibilidad del estado del sistema - Nielsen 1)
+   ============================================================ */
+.toast{
+  position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(150%);
+  background:var(--c-gray-dark);color:#fff;padding:.85rem 1.4rem;border-radius:999px;font-size:var(--fs-sm);font-weight:600;
+  box-shadow:var(--shadow-3);z-index:200;display:flex;align-items:center;gap:.6rem;transition:transform var(--t-mid);
+  border-left:4px solid var(--c-green);max-width:90vw;
+}
+.toast[open]{transform:translateX(-50%) translateY(0)}
+.toast svg{width:20px;height:20px;color:var(--c-green);flex:none}
+
+/* ============================================================
+   ANIMACIONES (respetan prefers-reduced-motion)
+   ============================================================ */
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.js .reveal.is-visible{opacity:1;transform:none}
+.reveal[data-delay="1"]{transition-delay:.08s}
+.reveal[data-delay="2"]{transition-delay:.16s}
+.reveal[data-delay="3"]{transition-delay:.24s}
+.reveal[data-delay="4"]{transition-delay:.32s}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1!important;transform:none!important}
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1024px){
+  .hero__inner{grid-template-columns:1fr;gap:2rem}
+  .hero__card{max-width:560px}
+  .jobs__layout{grid-template-columns:1fr}
+  .filters{position:static}
+  .stats__grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+  .services__grid,.testi__grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step:nth-child(2)::after{display:none}
+  .footer__grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav{display:none}
+  .menu-toggle{display:grid;place-items:center}
+  .nav.open{
+    display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:1rem;gap:.25rem;box-shadow:var(--shadow-2);
+  }
+  .nav.open a{padding:.8rem 1rem}
+  .header__cta .btn--ghost{display:none}
+}
+@media (max-width:640px){
+  .stats__grid{grid-template-columns:1fr 1fr}
+  .services__grid,.testi__grid,.steps{grid-template-columns:1fr}
+  .step::after{display:none}
+  .footer__grid{grid-template-columns:1fr}
+  .footer__bottom{flex-direction:column;text-align:center}
+  .topbar__left{font-size:.65rem}
+  .job{grid-template-columns:auto 1fr;gap:.75rem}
+  .job__cta{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+  .modal__meta{grid-template-columns:1fr}
+  .jobs__head{flex-direction:column;align-items:stretch}
+}
+@media (max-width:375px){
+  .hero h1 .hl{white-space:normal}
+  .btn{font-size:var(--fs-xs);padding:.7rem 1.1rem}
+}
+
+/* Ajustes de producto: marketplace, formularios y estados accesibles */
+.demo-note{font-size:.82rem;color:var(--ink-mute);margin:.8rem 0 0}
+.market-toolbar{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-bottom:1.4rem}
+.market-search{flex:1;min-width:230px}
+.market-toolbar input,.market-toolbar select,.form-field input,.form-field select,.form-field textarea{
+  width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line-strong);
+  border-radius:12px;padding:.8rem .9rem;min-height:46px;
+}
+.market-toolbar select{max-width:230px}
+.business-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.business-card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;box-shadow:var(--shadow-1);transition:transform var(--t-fast),box-shadow var(--t-fast)}
+.business-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
+.business-card__visual{height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#f9e9e8,#f2f5e9);font-size:2.6rem}
+.business-card__body{padding:1.1rem}
+.business-card__body h3{font-size:1.08rem;margin:.5rem 0}
+.business-card__body p{font-size:.9rem;color:var(--ink-soft);min-height:3.2em}
+.business-card__foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:1rem}
+.business-card__foot button{border:0;background:transparent;color:var(--primary-dark);font:inherit;font-weight:700;cursor:pointer}
+.form-modal{max-width:650px;max-height:90vh;overflow:auto}
+.form-modal .modal__head{align-items:flex-start}
+.form-modal .modal__title p{font-size:.9rem;color:var(--ink-soft);margin-top:.4rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-field{display:grid;gap:.35rem;margin-bottom:1rem}
+.form-field label{font-weight:700;font-size:.9rem}
+.form-field textarea{resize:vertical}
+.check-field{display:flex;gap:.65rem;align-items:flex-start;font-size:.85rem;color:var(--ink-soft);margin:1rem 0}
+.check-field input{margin-top:.25rem;accent-color:var(--primary);width:18px;height:18px;flex:none}
+.form-hint{font-size:.8rem;color:var(--ink-mute);background:var(--bg-soft);padding:.8rem;border-radius:10px;margin:1rem 0}
+.jobs__head{flex-wrap:wrap}
+#publishJobBtn{margin-right:auto}
+.job{width:100%;text-align:left;font:inherit;cursor:pointer}
+
+[hidden]{display:none!important}
+html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-motion="reduce"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:850px){.business-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.business-grid,.form-grid{grid-template-columns:1fr}.market-toolbar select{max-width:none;width:100%}.market-toolbar .btn{width:100%}}
+
+
+/* ===== MEJORAS UX / A11Y (Nielsen + WCAG 2.2) ===== */
+:root{--focus:#0B57D0}
+.topbar,.stats,.footer,.cta{--focus:#FFD54A}
+html[data-contrast="high"]{--focus:#000}
+html[data-contrast="high"] .hero__orb{display:none}
+html{scroll-padding-top:88px}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip:focus{left:1rem;top:1rem;border-radius:var(--radius-sm)}
+.a11y-btn{min-height:32px}
+.modal__close{width:40px;height:40px;font-size:1.3rem}
+.btn svg{transition:transform var(--t-fast)}
+.btn:hover svg{transform:translateX(3px)}
+kbd{font-family:inherit;font-size:.8rem;font-weight:700;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;padding:0 .4rem;background:#fff}
+
+/* H1: progreso de lectura, header con profundidad, volver arriba */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--c-red),var(--c-green));z-index:300;pointer-events:none}
+.header{transition:box-shadow var(--t-mid)}
+.header.is-scrolled{box-shadow:var(--shadow-2)}
+.totop{position:fixed;right:1.25rem;bottom:1.25rem;width:48px;height:48px;border-radius:50%;border:0;background:var(--c-gray-dark);color:#fff;font-size:1.3rem;box-shadow:var(--shadow-3);z-index:90;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity var(--t-mid),transform var(--t-mid),visibility 0s .35s}
+.totop.is-show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.totop:hover{background:var(--primary)}
+
+/* H8: UNA secuencia de entrada en el hero + movimiento ambiental muy lento */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes orb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(24px,-18px) scale(1.08)}}
+.hero__orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;opacity:.55;animation:orb 18s ease-in-out infinite}
+.hero__orb--a{width:320px;height:320px;background:rgba(226,10,19,.18);top:-90px;left:-70px}
+.hero__orb--b{width:280px;height:280px;background:rgba(142,191,18,.24);right:-50px;bottom:-70px;animation-delay:-9s}
+.hero__content>*{animation:rise .7s var(--ease) both}
+.hero__content>:nth-child(2){animation-delay:.08s}.hero__content>:nth-child(3){animation-delay:.16s}
+.hero__content>:nth-child(4){animation-delay:.24s}.hero__content>:nth-child(5){animation-delay:.32s}
+.hero__card{animation:rise .8s .25s var(--ease) both}
+.mc-job{animation:rise .5s var(--ease) both}
+.mc-job:nth-child(2){animation-delay:.55s}.mc-job:nth-child(3){animation-delay:.7s}
+.hero h1 .hl{isolation:isolate}
+.hero h1 .hl::after{transform-origin:left;animation:draw .8s .6s var(--ease) both}
+
+/* H6: búsquedas rápidas y tarjetas de la portada (ahora son botones reales) */
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.9rem}
+.quick__lbl{font-size:var(--fs-xs);color:var(--ink-soft);font-weight:600}
+.quick__hint{font-size:var(--fs-xs);color:var(--ink-mute);margin-top:.6rem}
+.mc-job{width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.mc-job__info{display:block}
+.mc-job__logo{display:grid}
+
+/* H1/H3: filtros activos visibles y removibles, guardadas, estado vacío */
+.active{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
+.active:empty{display:none}
+.tag-x{display:inline-flex;align-items:center;gap:.4rem;background:rgba(226,10,19,.08);color:var(--primary-dark);border:1px solid rgba(226,10,19,.25);border-radius:999px;padding:.2rem .3rem .2rem .8rem;font-size:var(--fs-xs);font-weight:600;animation:rise .25s var(--ease) both}
+.tag-x button{border:0;background:var(--primary-dark);color:#fff;width:24px;height:24px;border-radius:50%;line-height:1;display:grid;place-items:center;font-size:.95rem}
+.save-job{background:transparent;border:1px solid var(--line-strong);border-radius:999px;padding:.4rem .9rem;min-height:36px;font-weight:600;font-size:var(--fs-xs);color:var(--ink-soft);transition:all var(--t-fast)}
+.save-job:hover{border-color:var(--primary);color:var(--primary-dark)}
+.save-job[aria-pressed="true"]{background:rgba(226,10,19,.08);border-color:var(--primary);color:var(--primary-dark)}
+.job__cta .btn{padding:.6rem 1.1rem}
+.empty-state{padding:3rem 1rem;text-align:center;background:var(--bg-card);border:1px dashed var(--line-strong);border-radius:var(--radius)}
+.empty-state h3{margin-bottom:.4rem}
+.empty-state p{color:var(--ink-soft);margin-bottom:1rem}
+
+/* H5/H9: validación inline con mensajes claros */
+.req{color:var(--primary-dark);font-weight:700}
+.form-note{font-size:var(--fs-xs);color:var(--ink-mute);margin-bottom:1rem}
+.form-summary{display:none;background:#FDECEE;border:1px solid #B00020;color:#7A0014;border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem;font-weight:600;font-size:var(--fs-xs)}
+.form-summary.is-show{display:block}
+.field-error{color:#B00020;font-size:var(--fs-xs);font-weight:600;margin:.1rem 0 0}
+.field-error:empty{display:none}
+.has-error input,.has-error select,.has-error textarea{border-color:#B00020;box-shadow:0 0 0 3px rgba(176,0,32,.12)}
+
+/* H1: toast siempre en el DOM (se anuncia bien) con acción "Deshacer" */
+.toast{opacity:0;pointer-events:none;transition:transform var(--t-mid),opacity var(--t-mid)}
+.toast.is-show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.toast__btn{background:transparent;border:1px solid #fff;color:#fff;border-radius:999px;padding:.25rem .85rem;min-height:32px;font-weight:700;margin-left:.4rem}
+.toast__btn:hover{background:#fff;color:#000}
+
+/* Móvil: menú con transición, cabecera sin desbordes */
+@media (max-width:768px){
+  .nav{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:1rem;gap:.25rem;box-shadow:var(--shadow-2);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity var(--t-fast),transform var(--t-fast),visibility 0s .18s}
+  .nav.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+}
+@media (max-width:480px){.hide-xs,.brand__txt small{display:none}.header__inner{gap:.75rem}.header__cta .btn{padding:.7rem 1rem}}
+html[data-motion="reduce"] .reveal,html[data-motion="reduce"] .hero__content>*{opacity:1!important;transform:none!important}
+
+/* Navegación refinada: jerarquía clara, iconografía SVG y menú móvil accesible */
+.topbar__item{display:inline-flex;align-items:center;gap:.45rem}
+.topbar__item svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.header{transition:box-shadow var(--t-fast),background var(--t-fast)}
+.header.is-scrolled{box-shadow:0 10px 28px rgba(42,42,42,.09);background:rgba(255,255,255,.96)}
+.header__inner{min-height:78px;gap:1rem}
+.nav{gap:.2rem;padding:.35rem;border:1px solid rgba(210,189,183,.48);border-radius:16px;background:rgba(250,247,246,.72)}
+.nav a{display:inline-flex;align-items:center;gap:.48rem;padding:.68rem .72rem;border-radius:11px;font-size:.83rem;white-space:nowrap;color:#555}
+.nav a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.78}
+.nav a:hover{background:#fff;color:var(--primary);box-shadow:var(--shadow-1)}
+.nav a[aria-current="page"]{background:#fff;color:var(--primary-dark);box-shadow:0 2px 8px rgba(42,42,42,.08);font-weight:800}
+.nav a[aria-current="page"] svg{opacity:1}
+.header__cta .btn{font-size:.88rem;padding:.78rem 1.05rem}
+.menu-toggle{width:46px;height:46px;display:none;place-items:center;background:#fff;border:1px solid var(--line-strong);box-shadow:var(--shadow-1);transition:background var(--t-fast),border-color var(--t-fast),transform var(--t-fast)}
+.menu-toggle:hover{background:var(--bg-soft);border-color:var(--primary)}
+.menu-toggle svg{width:23px;height:23px}
+.menu-line{transition:transform var(--t-fast),opacity var(--t-fast);transform-origin:center}
+.menu-toggle[aria-expanded="true"] .menu-line--top{transform:translateY(5px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] .menu-line--mid{opacity:0}
+.menu-toggle[aria-expanded="true"] .menu-line--bottom{transform:translateY(-5px) rotate(-45deg)}
+.business-card__visual{background:linear-gradient(135deg,#fbf1ef,#f5f6ef)}
+.business-card__icon{width:42px;height:42px;color:var(--primary-dark);stroke:currentColor}
+@media(max-width:1100px){
+  .nav{gap:.1rem}
+  .nav a{padding:.62rem .55rem;font-size:.77rem;gap:.35rem}
+  .nav a svg{width:15px;height:15px}
+}
+@media(max-width:900px){
+  .header__inner{min-height:72px}
+  .menu-toggle{display:grid}
+  .nav,.nav.open{
+    display:flex;position:absolute;top:calc(100% + 9px);left:clamp(12px,3vw,28px);right:clamp(12px,3vw,28px);
+    flex-direction:column;align-items:stretch;gap:.35rem;padding:.7rem;
+    background:rgba(255,255,255,.98);border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 20px 55px rgba(42,42,42,.16);backdrop-filter:blur(18px);
+    opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-7px) scale(.99);
+    transform-origin:top right;transition:opacity var(--t-fast),transform var(--t-fast),visibility 0s .18s;
+    max-height:min(72vh,520px);overflow-y:auto;z-index:80;
+  }
+  .nav.open{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}
+  .nav a{min-height:48px;padding:.75rem .9rem;border-radius:12px;font-size:.95rem;white-space:normal}
+  .nav a svg{width:19px;height:19px}
+  .nav a[aria-current="page"]{background:rgba(226,10,19,.08);box-shadow:none}
+  .header__cta .btn--ghost{display:none}
+}
+@media(max-width:480px){
+  .header__inner{gap:.5rem}
+  .header__cta{gap:.45rem}
+  .header__cta [data-open-register]{font-size:.78rem;padding:.72rem .85rem}
+  .brand__mark{width:38px;height:38px}
+  .nav,.nav.open{left:12px;right:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav,.nav a,.menu-line,.menu-toggle{transition:none!important}
+}
+
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Saltar al contenido principal</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- TOPBAR: utilidades + accesibilidad -->
+<div class="topbar" role="region" aria-label="Barra de accesibilidad e información institucional">
+  <div class="container topbar__inner">
+    <div class="topbar__left">
+      <span class="topbar__item"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Manta, Manabí · Ecuador</span>
+      <a class="topbar__item" href="tel:+59352652000"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.7L7.1 10a16 16 0 0 0 6 6l1.8-1.9a2 2 0 0 1 1.7-.6l2.8.5a2 2 0 0 1 1.6 1.9Z"/></svg>+593 5 2652-000</a>
+    </div>
+    <div class="topbar__right" role="group" aria-label="Opciones de accesibilidad">
+      <button class="a11y-btn" id="fsToggle" aria-pressed="false" title="Aumentar o restablecer tamaño de texto" aria-label="Cambiar tamaño de texto">A</button>
+      <button class="a11y-btn" id="contrastToggle" aria-pressed="false" title="Activar o desactivar alto contraste" aria-label="Activar o desactivar alto contraste">◐ Alto contraste</button>
+      <button class="a11y-btn" id="motionToggle" aria-pressed="false" title="Reducir o restaurar animaciones" aria-label="Reducir o restaurar animaciones">↺ Menos movimiento</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="#inicio" aria-label="ULEAM Empleo — Inicio">
+      <span class="brand__mark"><span>U</span></span>
+      <span class="brand__txt">
+        <b>ULEAM Empleo</b>
+        <small>Centro de Negocios</small>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navegación principal">
+      <a href="#inicio" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z M9 21v-7h6v7"/></svg><span>Inicio</span></a>
+      <a href="#servicios"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Servicios</span></a>
+      <a href="#negocios"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg><span>Emprendimientos</span></a>
+      <a href="#empleo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v14H3z M8 7V4h8v3M3 12h18"/></svg><span>Bolsa de Empleo</span></a>
+      <a href="#proceso"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><span>Cómo funciona</span></a>
+      <a href="#testimonios"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.4-3.5A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7Z"/></svg><span>Testimonios</span></a>
+      <a href="#faq"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.1 9a3 3 0 1 1 5.8 1c-.6 1.2-2.9 1.7-2.9 3.5M12 17h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><span>Preguntas</span></a>
+    </nav>
+    <div class="header__cta">
+      <a class="btn btn--ghost" href="#empleo">Ver ofertas</a>
+      <button class="btn btn--primary" type="button" data-open-register="Estudiante"><span class="hide-xs">Postular / </span>Registrarme</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line--top" d="M4 7h16"/><path class="menu-line menu-line--mid" d="M4 12h16"/><path class="menu-line menu-line--bottom" d="M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__grid" aria-hidden="true"></div>
+  <span class="hero__orb hero__orb--a" aria-hidden="true"></span><span class="hero__orb hero__orb--b" aria-hidden="true"></span>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <span class="hero__badge"><span class="dot" aria-hidden="true"></span> Propuesta digital · Universidad Laica Eloy Alfaro de Manabí</span>
+      <h1 id="hero-title">Conectamos el <span class="hl">talento ULEAM</span> con las oportunidades que mueven al país.</h1>
+      <p class="hero__desc">Bolsa de empleo y Centro de Negocios en una sola plataforma: postula a vacantes verificadas, recibe asesoría para tu emprendimiento y transforma tu formación en impacto profesional.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#empleo">Explorar ofertas
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="btn btn--ghost" type="button" data-open-register="Emprendedor">Quiero emprender</button>
+      </div>
+      <div class="hero__trust" aria-label="Garantías de la plataforma">
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> Vacantes sujetas a revisión</div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 4v6c0 5-3.5 9-9 10-5.5-1-9-5-9-10V6z"/></svg> 100% gratuito</div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14v8M5 9v5c0 2 3 4 7 4s7-2 7-4V9"/></svg> Acompañamiento ULEAM</div>
+      </div>
+    </div>
+
+    <div class="hero__card" role="group" aria-label="Vista previa de la bolsa de empleo">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+        <h3>Bolsa de Empleo · hoy</h3>
+        <span class="badge badge-live" id="heroCount">10 de ejemplo</span>
+      </div>
+      <div class="mc-search" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="hero-search" type="search" placeholder="Cargo, área o empresa…" aria-label="Buscar empleo desde la portada" autocomplete="off">
+        <button class="btn btn--primary" id="hero-search-btn" type="button">Buscar</button>
+      </div>
+      <div class="quick" role="group" aria-label="Búsquedas rápidas">
+        <span class="quick__lbl">Prueba con:</span>
+        <button type="button" class="chip" data-quick="area|Tecnología">Tecnología</button>
+        <button type="button" class="chip" data-quick="modality|Remoto">Remoto</button>
+        <button type="button" class="chip" data-quick="location|Manta">Manta</button>
+        <button type="button" class="chip" data-quick="search|Recién graduado">Recién graduado</button>
+      </div>
+      <p class="quick__hint">Atajo: pulsa <kbd>/</kbd> para buscar en la bolsa de empleo.</p>
+      <div class="mc-list" id="heroJobs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section stats" aria-labelledby="stats-title">
+  <div class="container">
+    <h2 id="stats-title" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Impacto de la plataforma en cifras</h2>
+    <p class="demo-note">Cifras ilustrativas para la presentación; deberán sustituirse por indicadores oficiales conectados a Supabase.</p>
+    <div class="stats__grid">
+      <div class="stat reveal">
+        <div class="stat__num" data-count="8420" data-suffix="+">8.420+</div>
+        <div class="stat__lab">Perfiles de ejemplo</div>
+      </div>
+      <div class="stat reveal" data-delay="1">
+        <div class="stat__num" data-count="10" data-suffix="">10</div>
+        <div class="stat__lab">Vacantes de demostración</div>
+      </div>
+      <div class="stat reveal" data-delay="2">
+        <div class="stat__num" data-count="28" data-suffix="+">28+</div>
+        <div class="stat__lab">Empresas de ejemplo</div>
+      </div>
+      <div class="stat reveal" data-delay="3">
+        <div class="stat__num">—</div>
+        <div class="stat__lab">Inserción laboral: dato por integrar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS CENTRO DE NEGOCIOS -->
+<section class="section" id="servicios" aria-labelledby="serv-title">
+  <div class="container">
+    <div class="headline reveal">
+      <span class="eyebrow">Centro de Negocios ULEAM</span>
+      <h2 id="serv-title" class="section__title">Servicios para emprendedores y empresas</h2>
+      <p class="section__lead">Acompañamos a la comunidad universitaria y al tejido productivo de Manabí con consultoría, formación y vinculación. De la idea al negocio sostenible.</p>
+    </div>
+    <div class="services__grid">
+      <article class="service reveal">
+        <div class="service__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 7h20M2 7l10-5 10 5"/><path d="M2 17l10 5 10-5"/></svg></div>
+        <h3>Incube tu emprendimiento</h3>
+        <p>Programa de pre-incubación e incubación con mentoría especializada, oficinas compartidas y acceso a financiamiento semilla.</p>
+        <a class="service__link" href="#registro">Postular al programa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="service reveal" data-delay="1">
+        <div class="service__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-6"/></svg></div>
+        <h3>Consultoría empresarial</h3>
+        <p>Asesoría jurídica, contable y de marketing a cargo de docentes y estudiantes de últimos semestres bajo supervisión académica.</p>
+        <a class="service__link" href="#registro">Solicitar consultoría <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="service reveal" data-delay="2">
+        <div class="service__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M12 2v20M7 7l10 10M17 7L7 17"/></svg></div>
+        <h3>Vinculación con el sector productivo</h3>
+        <p>Conectamos a las empresas de Manabí con talento ULEAM mediante ferias, prácticas pre-profesionales y pasantías remuneradas.</p>
+        <a class="service__link" href="#registro">Quiero vincularme <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="service reveal" data-delay="3">
+        <div class="service__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14v8"/></svg></div>
+        <h3>Capacitación y certificación</h3>
+        <p>Cursos cortos y certificaciones digitales en habilidades blandas, finanzas, ventas, digitalización y gestión de proyectos.</p>
+        <a class="service__link" href="#registro">Ver catálogo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="service reveal" data-delay="4">
+        <div class="service__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Ruedas de negocios</h3>
+        <p>Espacios de encuentro entre emprendedores, proveedores y compradores para cerrar acuerdos y generar cadenas de valor locales.</p>
+        <a class="service__link" href="#registro">Próxima rueda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="service reveal">
+        <div class="service__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+        <h3>Oficina de egresados</h3>
+        <p>Seguimiento a la trayectoria laboral de los graduados, red de contactos y oportunidades de actualización profesional continua.</p>
+        <a class="service__link" href="#registro">Unirme a la red <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BOLSA DE EMPLEO -->
+<section class="section jobs" id="empleo" aria-labelledby="jobs-title">
+  <div class="container">
+    <div class="headline reveal">
+      <span class="eyebrow">Bolsa de Empleo</span>
+      <h2 id="jobs-title" class="section__title">Encuentra la vacante hecha para ti</h2>
+      <p class="section__lead">Filtra por modalidad, área o ubicación. Las ofertas deberán pasar por un proceso de revisión institucional antes de publicarse.</p>
+    </div>
+
+    <div class="jobs__layout">
+      <!-- FILTROS -->
+      <aside class="filters reveal" aria-label="Filtros de búsqueda de empleo">
+        <h3>Filtros</h3>
+        <p class="filters__hint">Combina criterios para afinar tu búsqueda.</p>
+
+        <div class="filter-group">
+          <label class="filter-group__lbl" for="search-input">Buscar por palabra</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+            <input id="search-input" type="search" placeholder="Cargo, empresa…" aria-keyshortcuts="/" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-group__lbl">Modalidad</span>
+          <div class="chip-group" role="group" aria-label="Filtrar por modalidad">
+            <button class="chip" data-filter="modality" data-value="all" aria-pressed="true">Todas</button>
+            <button class="chip" data-filter="modality" data-value="Presencial" aria-pressed="false">Presencial</button>
+            <button class="chip" data-filter="modality" data-value="Híbrido" aria-pressed="false">Híbrido</button>
+            <button class="chip" data-filter="modality" data-value="Remoto" aria-pressed="false">Remoto</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-group__lbl">Área</span>
+          <div class="chip-group" role="group" aria-label="Filtrar por área">
+            <button class="chip" data-filter="area" data-value="all" aria-pressed="true">Todas</button>
+            <button class="chip" data-filter="area" data-value="Tecnología" aria-pressed="false">Tecnología</button>
+            <button class="chip" data-filter="area" data-value="Finanzas" aria-pressed="false">Finanzas</button>
+            <button class="chip" data-filter="area" data-value="Marketing" aria-pressed="false">Marketing</button>
+            <button class="chip" data-filter="area" data-value="Salud" aria-pressed="false">Salud</button>
+            <button class="chip" data-filter="area" data-value="Educación" aria-pressed="false">Educación</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-group__lbl">Ubicación</span>
+          <div class="chip-group" role="group" aria-label="Filtrar por ubicación">
+            <button class="chip" data-filter="location" data-value="all" aria-pressed="true">Todas</button>
+            <button class="chip" data-filter="location" data-value="Manta" aria-pressed="false">Manta</button>
+            <button class="chip" data-filter="location" data-value="Portoviejo" aria-pressed="false">Portoviejo</button>
+            <button class="chip" data-filter="location" data-value="Quito" aria-pressed="false">Quito</button>
+            <button class="chip" data-filter="location" data-value="Guayaquil" aria-pressed="false">Guayaquil</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-group__lbl">Mis ofertas</span>
+          <div class="chip-group"><button class="chip" type="button" id="savedChip" aria-pressed="false">★ Solo guardadas (<span id="savedCount">0</span>)</button></div>
+        </div>
+
+        <button class="filters__clear" id="clearFilters" type="button">↺ Limpiar todos los filtros</button>
+      </aside>
+
+      <!-- LISTADO -->
+      <div class="jobs__main">
+        <div class="jobs__head">
+          <button class="btn btn--ghost" type="button" id="publishJobBtn">Publicar vacante (empresas)</button>
+          <div class="jobs__count" aria-live="polite" aria-atomic="true">
+            <b id="jobCount">0</b> vacantes encontradas
+          </div>
+          <div class="sort">
+            <label for="sortSelect">Ordenar por:</label>
+            <select id="sortSelect" aria-label="Ordenar vacantes">
+              <option value="recent">Más recientes</option>
+              <option value="salary">Mejor salario</option>
+              <option value="alpha">A - Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="active" id="activeFilters" aria-label="Filtros activos"></div>
+        <ul class="jobs__list" id="jobsList" aria-label="Listado de vacantes"></ul>
+        <noscript><p class="demo-note">Activa JavaScript para ver y filtrar las vacantes.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CENTRO DE NEGOCIOS: DIRECTORIO Y CATÁLOGO -->
+<section class="section marketplace" id="negocios" aria-labelledby="business-title">
+  <div class="container">
+    <div class="headline reveal">
+      <span class="eyebrow">Ecosistema emprendedor</span>
+      <h2 id="business-title" class="section__title">Descubre los negocios que nacen en nuestra comunidad</h2>
+      <p class="section__lead">Un escaparate para visibilizar emprendimientos, encontrar proveedores y conectar con talento local.</p>
+    </div>
+    <div class="market-toolbar reveal">
+      <div class="market-search">
+        <label class="sr-only" for="business-search">Buscar emprendimientos</label>
+        <input id="business-search" type="search" placeholder="Buscar emprendimiento, producto o servicio…">
+      </div>
+      <label class="sr-only" for="business-category">Filtrar por categoría</label>
+      <select id="business-category">
+        <option value="all">Todas las categorías</option>
+        <option value="Alimentos">Alimentos</option>
+        <option value="Tecnología">Tecnología</option>
+        <option value="Diseño">Diseño</option>
+        <option value="Servicios">Servicios</option>
+      </select>
+      <button class="btn btn--primary" type="button" data-open-register="Emprendedor">Registrar emprendimiento</button>
+    </div>
+    <p class="sr-only" id="business-status" role="status"></p>
+    <div class="business-grid" id="business-grid"></div>
+    <p class="demo-note">Emprendimientos ficticios de demostración. La publicación real requerirá registro, revisión y moderación institucional.</p>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="section" id="proceso" aria-labelledby="proc-title">
+  <div class="container">
+    <div class="headline reveal">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2 id="proc-title" class="section__title">Cuatro pasos para despegar</h2>
+      <p class="section__lead">Desde tu registro hasta tu primer contrato o tu primera venta, te acompañamos en cada etapa.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step__num" aria-hidden="true"></div>
+        <h3>Regístrate</h3>
+        <p>Crea tu perfil con tu formación ULEAM, experiencia y áreas de interés. Toma menos de 5 minutos.</p>
+      </div>
+      <div class="step reveal" data-delay="1">
+        <div class="step__num" aria-hidden="true"></div>
+        <h3>Configura tu búsqueda</h3>
+        <p>Activa alertas por área y modalidad. La plataforma te notifica cuando aparece una vacante que coincide contigo.</p>
+      </div>
+      <div class="step reveal" data-delay="2">
+        <div class="step__num" aria-hidden="true"></div>
+        <h3>Postula o emprende</h3>
+        <p>Aplica con un clic o inscribe tu idea de negocio en el Centro de Negocios para recibir acompañamiento.</p>
+      </div>
+      <div class="step reveal" data-delay="3">
+        <div class="step__num" aria-hidden="true"></div>
+        <h3>Recibe seguimiento</h3>
+        <p>Un tutor revisa tu proceso y conecta contigo para asegurar tu inserción laboral o el lanzamiento de tu empresa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="section testi" id="testimonios" aria-labelledby="testi-title">
+  <div class="container">
+    <div class="headline reveal">
+      <span class="eyebrow">Historias ilustrativas</span>
+      <h2 id="testi-title" class="section__title">Lo que dicen quienes ya despegaron</h2>
+      <p class="section__lead">Testimonios de ejemplo para mostrar cómo podría comunicarse el impacto de la plataforma.</p>
+    </div>
+    <div class="testi__grid">
+      <article class="testi-card reveal">
+        <div class="testi-card__stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p>“Entré a la bolsa de empleo sin experiencia y en tres semanas estaba en prácticas en una empresa de logística de Manta. El acompañamiento fue clave.”</p>
+        <div class="testi-card__author">
+          <div class="testi-card__avatar" aria-hidden="true">AC</div>
+          <div><b>Andrea Cedeño</b><small>Graduada en Administración · 2024</small></div>
+        </div>
+      </article>
+      <article class="testi-card reveal" data-delay="1">
+        <div class="testi-card__stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p>“El Centro de Negocios nos ayudó a formalizar la marca de mi familia. Hoy exportamos cacao a tres países gracias a la rueda de negocios.”</p>
+        <div class="testi-card__author">
+          <div class="testi-card__avatar" aria-hidden="true">JM</div>
+          <div><b>José Mendoza</b><small>Emprendedor · Manabí Cacao</small></div>
+        </div>
+      </article>
+      <article class="testi-card reveal" data-delay="2">
+        <div class="testi-card__stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p>“Como empresa aliada encontramos talento preparado y con arraigo. Hemos contratado a seis egresados ULEAM en el último año.”</p>
+        <div class="testi-card__author">
+          <div class="testi-card__avatar" aria-hidden="true">LR</div>
+          <div><b>Luis Rivera</b><small>RR. HH. · Promotora SCM</small></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="headline reveal" style="text-align:center;margin-inline:auto;align-items:center">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 id="faq-title" class="section__title" style="margin-inline:auto">Resolvemos tus dudas</h2>
+      <p class="section__lead" style="margin-inline:auto">Si no encuentras la respuesta, escríbenos a empleo@uleam.edu.ec</p>
+    </div>
+    <div class="faq">
+      <details class="faq-item reveal" open>
+        <summary>¿Quiénes pueden usar la plataforma? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="faq-item__body">Estudiantes, egresados y graduados de la ULEAM, así como emprendedores y empresas de Manabí y del Ecuador interesados en vincularse con el talento universitario. La validación de estudiantes y graduados se realizará mediante los mecanismos institucionales que defina la ULEAM.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>¿La plataforma tiene algún costo? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="faq-item__body">Las condiciones de uso y costos de los servicios deberán ser definidas y publicadas oficialmente por la ULEAM.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>¿Cómo verifican las vacantes? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="faq-item__body">La propuesta contempla validar la identidad de las empresas y revisar cada vacante antes de hacerla visible. El procedimiento definitivo deberá ser aprobado por la institución.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>¿Puedo inscribir una idea de negocio que aún no está constituida? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="faq-item__body">Sí. El programa de pre-incubación está pensado para ideas en etapa temprana. Un mentor te acompaña en la validación del modelo de negocio, la formalización legal y el acceso a financiamiento semilla.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>¿Qué necesito para postular a una vacante? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="faq-item__body">Un perfil profesional actualizado y la hoja de vida en el formato solicitado por la empresa. Los requisitos específicos se mostrarán en cada vacante.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section" id="registro" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta reveal">
+      <div class="cta__inner">
+        <h2 id="cta-title">¿Listo para dar el siguiente paso?</h2>
+        <p>Únete a la comunidad ULEAM Empleo & Centro de Negocios. Postula a tu próxima oportunidad o convierte tu idea en un negocio con futuro.</p>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="#empleo">Ver vacantes disponibles</a>
+          <a class="btn btn--green" href="#servicios">Quiero emprender</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#inicio" aria-label="ULEAM — Inicio">
+          <span class="brand__mark"><span>U</span></span>
+          <span class="brand__txt"><b style="color:#fff">ULEAM Empleo</b><small style="color:#a8a8a8">Centro de Negocios</small></span>
+        </a>
+        <p>Plataforma Integral de Empleo y Centro de Negocios de la Universidad Laica Eloy Alfaro de Manabí. Vinculando academia y territorio.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Plataforma</h4>
+        <a href="#empleo">Bolsa de empleo</a>
+        <a href="#servicios">Centro de Negocios</a>
+        <a href="#proceso">Cómo funciona</a>
+        <a href="#registro">Registrarme</a>
+      </div>
+      <div class="footer__col">
+        <h4>Institución</h4>
+        <a href="https://www.uleam.edu.ec">Sobre la ULEAM</a>
+        <a href="#servicios">Vinculación con la colectividad</a>
+        <a href="#servicios">Oficina de egresados</a>
+        <a href="https://www.uleam.edu.ec" target="_blank" rel="noopener">Transparencia institucional<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+      </div>
+      <div class="footer__col">
+        <h4>Soporte</h4>
+        <a href="#faq">Preguntas frecuentes</a>
+        <a href="mailto:empleo@uleam.edu.ec">empleo@uleam.edu.ec</a>
+        <a href="tel:+59352652000">+593 5 2652-000</a>
+        <a href="mailto:empleo@uleam.edu.ec?subject=Reporte%20de%20oferta">Reportar una oferta</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Universidad Laica Eloy Alfaro de Manabí · Centro de Negocios. Todos los derechos reservados.</span>
+      <!-- TODO: reemplazar por los perfiles oficiales; hoy todos apuntan al sitio principal -->
+      <div class="footer__social" role="group" aria-label="Redes sociales ULEAM">
+        <a href="https://www.uleam.edu.ec" target="_blank" rel="noopener" aria-label="Facebook ULEAM (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-3h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 3h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+        <a href="https://www.uleam.edu.ec" target="_blank" rel="noopener" aria-label="LinkedIn ULEAM (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8h4V24h-4zM8 8h3.8v2.2h.1c.5-1 1.8-2.2 3.8-2.2 4 0 4.8 2.6 4.8 6.1V24h-4v-7c0-1.7 0-3.8-2.3-3.8s-2.7 1.8-2.7 3.7V24H8z"/></svg></a>
+        <a href="https://www.uleam.edu.ec" target="_blank" rel="noopener" aria-label="Instagram ULEAM (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zM12 0C8.7 0 8.3 0 7.1.1 5.8.1 5 .3 4.2.6c-.8.3-1.5.7-2.2 1.4C1.3 2.7.9 3.4.6 4.2.3 5 .1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.1.6 2.9.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.1-.3 2.9-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.1-.6-2.9-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.6-.5-2.9-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL DETALLE DE EMPLEO -->
+<div class="modal-backdrop" id="jobModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__head">
+      <div class="modal__logo" id="modalLogo" aria-hidden="true"></div>
+      <div class="modal__title">
+        <h2 id="modalTitle"></h2>
+        <p id="modalCompany"></p>
+      </div>
+      <button class="modal__close" id="modalClose" aria-label="Cerrar ventana de detalle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="modal__tags" id="modalTags"></div>
+      <div class="modal__meta" id="modalMeta"></div>
+      <div class="modal__section">
+        <h3>Descripción del cargo</h3>
+        <p id="modalDesc" style="color:var(--ink-soft);font-size:var(--fs-sm)"></p>
+      </div>
+      <div class="modal__section">
+        <h3>Responsabilidades</h3>
+        <ul id="modalResp"></ul>
+      </div>
+      <div class="modal__section">
+        <h3>Requisitos</h3>
+        <ul id="modalReq"></ul>
+      </div>
+      <div class="modal__foot">
+        <button class="btn btn--primary" id="modalApply">Postular ahora</button>
+        <button class="btn btn--ghost" id="modalSave">Guardar oferta</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- MODAL DE REGISTRO / ACCESO DE DEMOSTRACIÓN -->
+<div class="modal-backdrop" id="registerModal" hidden>
+  <div class="modal form-modal" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+    <div class="modal__head">
+      <div class="modal__title">
+        <span class="eyebrow">Únete a ULEAM Connect</span>
+        <h2 id="registerTitle">Crea tu perfil</h2>
+        <p>Completa estos datos para personalizar tu experiencia.</p>
+      </div>
+      <button class="modal__close" type="button" data-close-modal="registerModal" aria-label="Cerrar registro">×</button>
+    </div>
+    <form id="register-form" class="modal__body">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="reg-name">Nombre completo</label>
+          <input id="reg-name" name="name" autocomplete="name" required minlength="3" maxlength="90">
+        </div>
+        <div class="form-field">
+          <label for="reg-email">Correo electrónico</label>
+          <input id="reg-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="reg-role">Tipo de cuenta</label>
+          <select id="reg-role" name="role" required>
+            <option value="Estudiante">Estudiante</option>
+            <option value="Graduado">Graduado</option>
+            <option value="Empresa">Empresa</option>
+            <option value="Emprendedor">Emprendedor</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="reg-career">Carrera / organización</label>
+          <input id="reg-career" name="career" maxlength="100" placeholder="Ej. Ingeniería de Software">
+        </div>
+      </div>
+      <label class="check-field"><input type="checkbox" id="reg-consent" required> Acepto que mis datos se utilicen para esta demostración y entiendo que no se enviarán a un servidor.</label>
+      <p class="form-hint">Prototipo local: no solicita contraseñas ni crea una cuenta real. En producción se conectará con Supabase Auth y políticas de privacidad.</p>
+      <button class="btn btn--primary btn--block" type="submit">Crear perfil de demostración</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL DE POSTULACIÓN -->
+<div class="modal-backdrop" id="applyModal" hidden>
+  <div class="modal form-modal" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
+    <div class="modal__head">
+      <div class="modal__title">
+        <span class="eyebrow">Bolsa de empleo</span>
+        <h2 id="applyTitle">Completa tu postulación</h2>
+        <p id="applyJobName"></p>
+      </div>
+      <button class="modal__close" type="button" data-close-modal="applyModal" aria-label="Cerrar postulación">×</button>
+    </div>
+    <form id="apply-form" class="modal__body">
+      <div class="form-field">
+        <label for="apply-name">Nombre completo</label>
+        <input id="apply-name" name="name" autocomplete="name" required minlength="3">
+      </div>
+      <div class="form-field">
+        <label for="apply-email">Correo electrónico</label>
+        <input id="apply-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="form-field">
+        <label for="apply-note">Mensaje de presentación</label>
+        <textarea id="apply-note" name="note" rows="4" maxlength="600" placeholder="Cuéntale brevemente a la empresa por qué te interesa esta oportunidad."></textarea>
+      </div>
+      <label class="check-field"><input type="checkbox" id="apply-consent" required> Autorizo compartir estos datos de demostración con la empresa ficticia de esta vacante.</label>
+      <p class="form-hint">La postulación se guardará únicamente en este navegador para simular el flujo. No se enviará a la empresa.</p>
+      <button class="btn btn--primary btn--block" type="submit">Enviar postulación de prueba</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL PUBLICAR VACANTE -->
+<div class="modal-backdrop" id="publishModal" hidden>
+  <div class="modal form-modal" role="dialog" aria-modal="true" aria-labelledby="publishTitle">
+    <div class="modal__head">
+      <div class="modal__title">
+        <span class="eyebrow">Espacio empresarial</span>
+        <h2 id="publishTitle">Registrar una vacante</h2>
+        <p>La oferta quedará como borrador de demostración.</p>
+      </div>
+      <button class="modal__close" type="button" data-close-modal="publishModal" aria-label="Cerrar formulario">×</button>
+    </div>
+    <form id="publish-form" class="modal__body">
+      <div class="form-grid">
+        <div class="form-field"><label for="vac-title">Nombre del cargo</label><input id="vac-title" required maxlength="90"></div>
+        <div class="form-field"><label for="vac-company">Empresa</label><input id="vac-company" required maxlength="90"></div>
+        <div class="form-field"><label for="vac-area">Área</label><select id="vac-area"><option>Tecnología</option><option>Finanzas</option><option>Marketing</option><option>Salud</option><option>Educación</option></select></div>
+        <div class="form-field"><label for="vac-modality">Modalidad</label><select id="vac-modality"><option>Presencial</option><option>Híbrido</option><option>Remoto</option></select></div>
+        <div class="form-field"><label for="vac-location">Ubicación</label><input id="vac-location" required maxlength="60" value="Manta"></div>
+        <div class="form-field"><label for="vac-salary">Salario mensual (USD)</label><input id="vac-salary" type="number" min="0" max="50000" step="50" value="800"></div>
+      </div>
+      <div class="form-field"><label for="vac-desc">Descripción breve</label><textarea id="vac-desc" rows="3" required maxlength="500"></textarea></div>
+      <p class="form-hint">En producción, solo empresas verificadas podrán publicar; las vacantes pasarán por moderación institucional.</p>
+      <button class="btn btn--primary btn--block" type="submit">Guardar borrador de vacante</button>
+    </form>
+  </div>
+</div>
+
+
+<!-- TOAST -->
+<button class="totop" id="toTop" type="button" aria-label="Volver arriba">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+  <span id="toastMsg"></span><button class="toast__btn" id="toastAct" type="button" hidden>Deshacer</button>
+</div>
+
+<script>
+/* ULEAM CONNECT — prototipo frontend interactivo.
+   Los datos son locales y de demostración. La integración real será Nuxt + Supabase. */
+const JOBS = [
+  {id:1,title:"Analista Financiero Jr.",company:"Promotora SCM (demo)",logo:"PM",area:"Finanzas",modality:"Híbrido",location:"Manta",salary:1200,posted:"2026-12-08",tags:["Excel avanzado","Inglés B1","Recién graduado"],desc:"Apoyo al análisis de estados financieros, presupuestos y conciliaciones bancarias.",resp:["Preparar reportes financieros mensuales","Conciliar cuentas bancarias","Apoyar en la elaboración del presupuesto anual"],req:["Título en Finanzas, Economía o Administración","Dominio de Excel intermedio-avanzado"]},
+  {id:2,title:"Desarrollador Web Junior",company:"Empresa tecnológica (demo)",logo:"ET",area:"Tecnología",modality:"Presencial",location:"Manta",salary:950,posted:"2026-12-09",tags:["HTML/CSS","JavaScript","Git"],desc:"Desarrollo y mantenimiento de sistemas web y plataformas digitales.",resp:["Desarrollar componentes frontend","Consumir APIs REST","Mantener documentación técnica"],req:["Estudiante de últimos ciclos de Sistemas o afín","Conocimiento de Git y JavaScript"]},
+  {id:3,title:"Gestor de Marca Digital",company:"Agencia Creativa (demo)",logo:"AC",area:"Marketing",modality:"Remoto",location:"Guayaquil",salary:1500,posted:"2026-12-05",tags:["Redes sociales","SEO","Copywriting"],desc:"Gestión de presencia digital, contenido orgánico y campañas en redes sociales.",resp:["Diseñar calendario editorial","Producir contenido digital","Medir indicadores de engagement"],req:["Título en Marketing o Comunicación","Portfolio de trabajos","Manejo de herramientas digitales"]},
+  {id:4,title:"Enfermero/a Hospitalario",company:"Centro de Salud (demo)",logo:"CS",area:"Salud",modality:"Presencial",location:"Portoviejo",salary:1100,posted:"2026-12-07",tags:["Título habilitante","Turnos rotativos"],desc:"Atención de enfermería en áreas de hospitalización bajo supervisión médica.",resp:["Controlar signos vitales","Acompañar al paciente","Registrar evolución"],req:["Título de Enfermería y matrícula vigente","Disponibilidad para turnos rotativos"]},
+  {id:5,title:"Docente de Matemáticas",company:"Unidad Educativa (demo)",logo:"UE",area:"Educación",modality:"Presencial",location:"Manta",salary:850,posted:"2026-12-06",tags:["Pedagogía","Planificación"],desc:"Planificación y ejecución de clases de matemáticas para bachillerato.",resp:["Diseñar planes de clase","Evaluar aprendizajes","Acompañar tutorías"],req:["Título en Educación mención Matemáticas","Experiencia docente deseable"]},
+  {id:6,title:"Contador General",company:"Grupo Empresarial (demo)",logo:"GE",area:"Finanzas",modality:"Híbrido",location:"Portoviejo",salary:1800,posted:"2026-12-04",tags:["Contabilidad","NIIF","SRI"],desc:"Responsable de contabilidad general, declaraciones tributarias y cierre contable.",resp:["Registrar comprobantes","Preparar declaraciones","Coordinar cierres contables"],req:["Título de Contador Público","Experiencia de 3 años","Conocimiento tributario"]},
+  {id:7,title:"Diseñador Gráfico",company:"Estudio Creativo (demo)",logo:"EC",area:"Marketing",modality:"Remoto",location:"Quito",salary:1300,posted:"2026-12-09",tags:["Illustrator","Branding","Portfolio"],desc:"Diseño de identidad visual, piezas digitales y materiales de comunicación.",resp:["Desarrollar manuales de marca","Diseñar piezas digitales","Colaborar con el equipo creativo"],req:["Portfolio sólido","Dominio de herramientas de diseño"]},
+  {id:8,title:"Asistente de Recursos Humanos",company:"Servicios Corporativos (demo)",logo:"SC",area:"Finanzas",modality:"Presencial",location:"Manta",salary:900,posted:"2026-12-03",tags:["Reclutamiento","Nómina"],desc:"Soporte al departamento de gestión humana en reclutamiento y bienestar.",resp:["Apoyar procesos de selección","Gestionar expedientes","Apoyar nómina"],req:["Estudiante de RR. HH. o Administración","Manejo de hojas de cálculo"]},
+  {id:9,title:"Soporte Técnico TI",company:"Servicios Digitales (demo)",logo:"SD",area:"Tecnología",modality:"Híbrido",location:"Guayaquil",salary:1000,posted:"2026-12-08",tags:["Help desk","Redes","Windows"],desc:"Atención de solicitudes de soporte técnico de primera línea.",resp:["Atender tickets","Resolver incidencias","Documentar soluciones"],req:["Título técnico en Sistemas","Conocimiento de redes y Windows"]},
+  {id:10,title:"Community Manager",company:"Marca Manabita (demo)",logo:"MM",area:"Marketing",modality:"Remoto",location:"Manta",salary:800,posted:"2026-12-10",tags:["Instagram","Copywriting","Comunidad"],desc:"Gestión de redes sociales de una marca local con enfoque en comunicación digital.",resp:["Crear contenido","Responder consultas","Reportar métricas"],req:["Experiencia gestionando redes","Buena comunicación escrita"]}
+];
+const BUSINESSES = [
+  {id:1,name:"Cacao de Origen",category:"Alimentos",icon:"box",location:"Manta",description:"Productos derivados del cacao manabita y regalos corporativos."},
+  {id:2,name:"Manabí Creativo",category:"Diseño",icon:"pen",location:"Portoviejo",description:"Diseño de identidad visual, fotografía y comunicación para marcas locales."},
+  {id:3,name:"Soluciones Byte",category:"Tecnología",icon:"code",location:"Manta",description:"Desarrollo web, soporte tecnológico y automatización para pequeños negocios."},
+  {id:4,name:"Costa Verde",category:"Servicios",icon:"leaf",location:"Montecristi",description:"Asesoría en sostenibilidad y gestión responsable de recursos."},
+  {id:5,name:"Dulce Tradición",category:"Alimentos",icon:"cup",location:"Jipijapa",description:"Repostería artesanal con ingredientes de productores locales."},
+  {id:6,name:"Pixel Studio",category:"Diseño",icon:"image",location:"Manta",description:"Contenido audiovisual y diseño digital para emprendimientos."}
+];
+const state={search:"",modality:"all",area:"all",location:"all",sort:"recent",selectedJob:null,onlySaved:false};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const safeText=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>new Intl.NumberFormat("es-EC",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);
+function fmtDate(iso){const d=new Date(iso+"T12:00:00");return d.toLocaleDateString("es-EC",{day:"2-digit",month:"short"});}
+function showToast(msg,act){const t=$("#toast"),b=$("#toastAct");$("#toastMsg").textContent=msg;b.hidden=!act;b.onclick=act?()=>{hideToast();act()}:null;t.classList.add("is-show");clearTimeout(showToast.timer);showToast.timer=setTimeout(hideToast,act?7000:3600);}
+function hideToast(){$("#toast").classList.remove("is-show");$("#toastAct").hidden=true;}
+const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+const MSG=f=>{const v=f.validity;return v.valueMissing?(f.type==="checkbox"?"Debes aceptar para continuar.":"Este campo es obligatorio."):v.typeMismatch?"Ingresa un correo válido, por ejemplo nombre@dominio.com.":v.tooShort?`Escribe al menos ${f.minLength} caracteres.`:(v.rangeUnderflow||v.rangeOverflow)?`Ingresa un valor entre ${f.min} y ${f.max}.`:"Revisa este dato.";};
+function setErr(f,msg){const cb=f.type==="checkbox",host=cb?f.closest(".check-field"):f.closest(".form-field");if(!host)return;let e=document.getElementById("err-"+f.id);if(!e){e=document.createElement("p");e.className="field-error";e.id="err-"+f.id;cb?host.insertAdjacentElement("afterend",e):host.appendChild(e);}e.textContent=msg||"";host.classList.toggle("has-error",!!msg);if(msg){f.setAttribute("aria-invalid","true");f.setAttribute("aria-describedby",e.id);}else{f.removeAttribute("aria-invalid");f.removeAttribute("aria-describedby");}}
+function validate(form){let first=null,n=0;form.querySelectorAll("input,select,textarea").forEach(f=>{const ok=f.checkValidity();setErr(f,ok?"":MSG(f));if(!ok){n++;first=first||f;}});const s=form.querySelector(".form-summary");if(s){s.classList.toggle("is-show",n>0);s.textContent=n?`Revisa ${n} ${n===1?"campo marcado":"campos marcados"} antes de continuar.`:"";}first?.focus();return !n;}
+function renderJobs(){
+  const saved=getStore("uleam-saved",[]),q=norm(state.search);
+  let jobs=JOBS.filter(j=>norm([j.title,j.company,j.area,j.location,j.modality,...j.tags].join(" ")).includes(q)&&(state.modality==="all"||j.modality===state.modality)&&(state.area==="all"||j.area===state.area)&&(state.location==="all"||j.location===state.location)&&(!state.onlySaved||saved.includes(j.id)));
+  if(state.sort==="salary")jobs.sort((a,b)=>b.salary-a.salary);
+  if(state.sort==="alpha")jobs.sort((a,b)=>a.title.localeCompare(b.title,"es"));
+  if(state.sort==="recent")jobs.sort((a,b)=>b.posted.localeCompare(a.posted));
+  $("#jobCount").textContent=jobs.length;
+  renderActive();
+  const list=$("#jobsList");
+  if(!jobs.length){list.innerHTML='<li><div class="empty-state" role="status"><h3>No encontramos vacantes con esos criterios</h3><p>Prueba quitando algún filtro o cambiando las palabras de búsqueda.</p><button class="btn btn--ghost" id="empty-clear" type="button">Limpiar filtros</button></div></li>';$("#empty-clear").addEventListener("click",clearFilters);return;}
+  const first=!renderJobs.done;renderJobs.done=true;
+  list.innerHTML=jobs.map(j=>{const t=safeText(j.title);return `
+    <li><article class="job${first?" reveal":""}" data-id="${j.id}">
+      <div class="job__logo" aria-hidden="true">${safeText(j.logo)}</div>
+      <div class="job__info">
+        <h3>${t}</h3>
+        <div class="job__meta"><span>${safeText(j.company)}</span><span>${safeText(j.location)}</span><span>${safeText(j.modality)}</span><span class="job__salary">${money(j.salary)} / mes</span></div>
+        <div class="job__tags">${j.tags.map(x=>`<span class="tag">${safeText(x)}</span>`).join("")}</div>
+      </div>
+      <div class="job__cta"><div class="job__date">Publicada <time datetime="${j.posted}">${fmtDate(j.posted)}</time></div>
+        <button class="save-job" type="button" data-save="${j.id}" aria-pressed="false" aria-label="Guardar oferta: ${t}"><span class="save-ico" aria-hidden="true">☆</span> Guardar</button>
+        <button class="btn btn--primary job-detail" type="button" data-detail="${j.id}" aria-label="Ver oferta: ${t}">Ver oferta</button>
+      </div>
+    </article></li>`}).join("");
+  observeReveal();
+  list.querySelectorAll("[data-detail]").forEach(b=>b.addEventListener("click",()=>openJob(Number(b.dataset.detail))));
+  list.querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",()=>toggleSaved(Number(b.dataset.save))));
+  list.querySelectorAll(".job").forEach(a=>a.addEventListener("click",e=>{if(!e.target.closest("button"))openJob(Number(a.dataset.id));}));
+  syncSaved();
+}
+function renderHeroJobs(){const top=[...JOBS].sort((a,b)=>b.posted.localeCompare(a.posted)||a.id-b.id).slice(0,3);$("#heroJobs").innerHTML=top.map(j=>`<button type="button" class="mc-job" data-hero="${j.id}" aria-label="Ver oferta: ${safeText(j.title)}"><span class="mc-job__logo" aria-hidden="true">${safeText(j.logo)}</span><span class="mc-job__info"><b>${safeText(j.title)}</b><small>${safeText(j.company)} · ${safeText(j.location)} · ${safeText(j.modality)}</small></span><span class="mc-job__tag">${money(j.salary)}</span></button>`).join("");$$("[data-hero]").forEach(b=>b.addEventListener("click",()=>openJob(Number(b.dataset.hero))));$("#heroCount").textContent=JOBS.length+" de ejemplo";}
+function getStore(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function setStore(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+function toggleSaved(id,silent){let saved=getStore("uleam-saved",[]);const was=saved.includes(id);saved=was?saved.filter(x=>x!==id):[...saved,id];setStore("uleam-saved",saved);syncSaved();if(state.onlySaved)renderJobs();if(!silent)showToast(was?"Oferta retirada de guardadas.":"Oferta guardada en este navegador.",was?()=>toggleSaved(id,true):null);}
+function syncSaved(){const saved=getStore("uleam-saved",[]);$$("[data-save]").forEach(b=>{const on=saved.includes(Number(b.dataset.save));b.setAttribute("aria-pressed",String(on));b.querySelector(".save-ico").textContent=on?"★":"☆";});$("#savedCount").textContent=saved.length;}
+const LBL={modality:"Modalidad",area:"Área",location:"Ubicación"};
+function renderActive(){const a=[];if(state.search.trim())a.push(["search",`Búsqueda: “${state.search.trim()}”`]);["modality","area","location"].forEach(k=>{if(state[k]!=="all")a.push([k,`${LBL[k]}: ${state[k]}`]);});if(state.onlySaved)a.push(["onlySaved","Solo guardadas"]);$("#activeFilters").innerHTML=a.map(([k,t])=>`<span class="tag-x">${safeText(t)}<button type="button" data-rm="${k}" aria-label="Quitar filtro: ${safeText(t)}">×</button></span>`).join("");$$("[data-rm]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.rm;setFilter(k,k==="search"?"":k==="onlySaved"?false:"all");$("#search-input").focus();}));}
+function setFilter(k,v){state[k]=v;if(k==="search")$("#search-input").value=v;else if(k==="onlySaved")$("#savedChip").setAttribute("aria-pressed",String(v));else $$(`.chip[data-filter="${k}"]`).forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.value===v)));renderJobs();}
+function clearFilters(){Object.assign(state,{search:"",modality:"all",area:"all",location:"all",sort:"recent",onlySaved:false});$("#search-input").value="";$("#sortSelect").value="recent";$$(".chip[data-filter]").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.value==="all")));$("#savedChip").setAttribute("aria-pressed","false");renderJobs();showToast("Filtros restablecidos.");}
+function initFilters(){
+  $$(".chip[data-filter]").forEach(chip=>chip.addEventListener("click",()=>setFilter(chip.dataset.filter,chip.dataset.value)));
+  $("#savedChip").addEventListener("click",()=>setFilter("onlySaved",!state.onlySaved));
+  $$("[data-quick]").forEach(b=>b.addEventListener("click",()=>{const [k,v]=b.dataset.quick.split("|");Object.assign(state,{search:"",modality:"all",area:"all",location:"all",onlySaved:false});$$(".chip[data-filter]").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.value==="all")));$("#savedChip").setAttribute("aria-pressed","false");setFilter(k,v);location.hash="#empleo";}));
+  $("#search-input").addEventListener("input",e=>{state.search=e.target.value;renderJobs();});
+  $("#sortSelect").addEventListener("change",e=>{state.sort=e.target.value;renderJobs();});
+  $("#clearFilters").addEventListener("click",clearFilters);
+  $("#hero-search-btn").addEventListener("click",()=>{setFilter("search",$("#hero-search").value);location.hash="#empleo";});
+  $("#hero-search").addEventListener("keydown",e=>{if(e.key==="Enter")$("#hero-search-btn").click();});
+  document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.target.closest("input,textarea,select")&&!$(".modal-backdrop:not([hidden])")){e.preventDefault();$("#search-input").focus();}});
+}
+let lastFocused=null;
+const BG="header,main,footer,.topbar";
+function openDialog(id){const el=$("#"+id);if(!el)return;lastFocused=document.activeElement;el.hidden=false;el.setAttribute("open","");document.body.style.overflow="hidden";$$(BG).forEach(n=>n.inert=true);const first=el.querySelector("form input:not([type=checkbox]),form select")||el.querySelector(".modal__title h2");if(first&&!first.matches("input,select,textarea"))first.tabIndex=-1;setTimeout(()=>first?.focus(),30);}
+function closeDialog(id){const el=$("#"+id);if(!el)return;el.hidden=true;el.removeAttribute("open");document.body.style.overflow="";$$(BG).forEach(n=>n.inert=false);lastFocused?.focus();}
+$$("[data-close-modal]").forEach(b=>b.addEventListener("click",()=>closeDialog(b.dataset.closeModal)));
+$$(".modal-backdrop").forEach(back=>back.addEventListener("click",e=>{if(e.target===back)closeDialog(back.id);}));
+document.addEventListener("keydown",e=>{
+  const active=$$(".modal-backdrop:not([hidden])")[0];
+  if(e.key==="Escape"&&active)closeDialog(active.id);
+  if(e.key==="Tab"&&active){const nodes=[...active.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href]')];if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+});
+function openJob(id){
+  const j=JOBS.find(x=>x.id===id);if(!j)return;state.selectedJob=id;
+  $("#modalLogo").textContent=j.logo;$("#modalTitle").textContent=j.title;$("#modalCompany").textContent=j.company;
+  $("#modalTags").innerHTML=j.tags.map(t=>`<span class="tag">${safeText(t)}</span>`).join("")+`<span class="badge badge-soft">${safeText(j.area)}</span><span class="badge badge-green">${safeText(j.modality)}</span>`;
+  $("#modalMeta").innerHTML=`<div><small>Ubicación</small><b>${safeText(j.location)}</b></div><div><small>Salario mensual</small><b>${money(j.salary)}</b></div><div><small>Publicada</small><b>${fmtDate(j.posted)}</b></div><div><small>Tipo</small><b>Oferta de demostración</b></div>`;
+  $("#modalDesc").textContent=j.desc;$("#modalResp").innerHTML=j.resp.map(x=>`<li>${safeText(x)}</li>`).join("");$("#modalReq").innerHTML=j.req.map(x=>`<li>${safeText(x)}</li>`).join("");
+  const saved=getStore("uleam-saved",[]);$("#modalSave").textContent=saved.includes(id)?"Quitar guardada":"Guardar oferta";
+  openDialog("jobModal");
+}
+$("#modalClose").addEventListener("click",()=>closeDialog("jobModal"));
+$("#modalApply").addEventListener("click",()=>{const j=JOBS.find(x=>x.id===state.selectedJob);if(!j)return;closeDialog("jobModal");$("#applyJobName").textContent=j.title+" · "+j.company;const profile=getStore("uleam-profile",null);if(profile){$("#apply-name").value=profile.name||"";$("#apply-email").value=profile.email||"";}openDialog("applyModal");});
+$("#modalSave").addEventListener("click",()=>{if(state.selectedJob)toggleSaved(state.selectedJob);const saved=getStore("uleam-saved",[]);$("#modalSave").textContent=saved.includes(state.selectedJob)?"Quitar guardada":"Guardar oferta";});
+$("#apply-form").addEventListener("submit",e=>{e.preventDefault();if(!validate(e.target))return;const j=JOBS.find(x=>x.id===state.selectedJob);const item={jobId:j.id,job:j.title,name:$("#apply-name").value.trim(),email:$("#apply-email").value.trim(),note:$("#apply-note").value.trim(),date:new Date().toISOString(),status:"Recibida (demo)"};const apps=getStore("uleam-applications",[]);if(apps.some(a=>a.jobId===item.jobId&&a.email.toLowerCase()===item.email.toLowerCase())){showToast("Ya existe una postulación de prueba para esta vacante y correo.");return;}setStore("uleam-applications",[...apps,item]);e.target.reset();closeDialog("applyModal");showToast("Postulación de prueba guardada en este navegador.");});
+function businessIcon(name){
+  const paths={
+    box:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>',
+    pen:'<path d="m4 20 4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"/><path d="m14.5 6.5 3 3"/>',
+    code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/>',
+    leaf:'<path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 8-8 8-16Z"/><path d="M4 21c3-5 6-8 12-11"/>',
+    cup:'<path d="M4 8h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8ZM17 10h2a2 2 0 0 1 0 4h-2M7 4c-1 1 1 2 0 3M12 4c-1 1 1 2 0 3"/>',
+    image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>'
+  };
+  return `<svg class="business-card__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${paths[name]||paths.box}</svg>`;
+}
+function renderBusinesses(){
+  const q=norm($("#business-search").value),cat=$("#business-category").value;
+  const items=BUSINESSES.filter(b=>(cat==="all"||b.category===cat)&&norm([b.name,b.category,b.location,b.description].join(" ")).includes(q));
+  $("#business-status").textContent=items.length+(items.length===1?" emprendimiento encontrado":" emprendimientos encontrados");
+  $("#business-grid").innerHTML=items.length?items.map(b=>`<article class="business-card"><div class="business-card__visual" aria-hidden="true">${businessIcon(b.icon)}</div><div class="business-card__body"><span class="badge badge-soft">${safeText(b.category)}</span><h3>${safeText(b.name)}</h3><p>${safeText(b.description)}</p><div class="business-card__foot"><small>${safeText(b.location)}</small><button type="button" data-contact="${b.id}">Ver contacto →</button></div></div></article>`).join(""):'<div class="empty-state" style="grid-column:1/-1"><h3>Sin resultados</h3><p>No hay emprendimientos con esos criterios. Prueba otra palabra o elige “Todas las categorías”.</p></div>';
+  $("#business-grid").querySelectorAll("[data-contact]").forEach(b=>b.addEventListener("click",()=>showToast("Directorio de demostración: los datos de contacto se habilitarán al validar el emprendimiento.")));
+  observeReveal();
+}
+$("#business-search").addEventListener("input",renderBusinesses);$("#business-category").addEventListener("change",renderBusinesses);
+function initRegister(){
+  $$("[data-open-register]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.openRegister)$("#reg-role").value=b.dataset.openRegister;openDialog("registerModal")}));
+  $("#register-form").addEventListener("submit",e=>{e.preventDefault();if(!validate(e.target))return;const profile={name:$("#reg-name").value.trim(),email:$("#reg-email").value.trim(),role:$("#reg-role").value,career:$("#reg-career").value.trim()};setStore("uleam-profile",profile);e.target.reset();closeDialog("registerModal");showToast(`Perfil de demostración creado: ${profile.role}.`);});
+  $("#publishJobBtn").addEventListener("click",()=>openDialog("publishModal"));
+  $("#publish-form").addEventListener("submit",e=>{e.preventDefault();if(!validate(e.target))return;const draft={title:$("#vac-title").value.trim(),company:$("#vac-company").value.trim(),area:$("#vac-area").value,modality:$("#vac-modality").value,location:$("#vac-location").value.trim(),salary:Number($("#vac-salary").value),description:$("#vac-desc").value.trim(),status:"Borrador de demostración"};const drafts=getStore("uleam-vacancy-drafts",[]);setStore("uleam-vacancy-drafts",[...drafts,draft]);e.target.reset();closeDialog("publishModal");showToast("Borrador guardado localmente. No se ha publicado.");});
+}
+function observeReveal(){
+  if(!("IntersectionObserver"in window)){ $$(".reveal").forEach(e=>e.classList.add("is-visible"));return;}
+  if(!observeReveal.io)observeReveal.io=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add("is-visible");observeReveal.io.unobserve(en.target)}}),{threshold:.1});
+  $$(".reveal:not(.is-visible)").forEach(el=>observeReveal.io.observe(el));
+}
+function initA11y(){
+  const root=document.documentElement;
+  const keys={fs:"uleam-a11y-fs",contrast:"uleam-a11y-contrast",motion:"uleam-a11y-motion"};
+  function apply(){
+    const fs=getStore(keys.fs,false),contrast=getStore(keys.contrast,false),motion=getStore(keys.motion,window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const lv=Number(fs)||0;root.dataset.fs=["","lg","xl"][lv];$("#fsToggle").textContent=["A","A+","A++"][lv];root.dataset.contrast=contrast?"high":"";root.dataset.motion=motion?"reduce":"";
+    $("#fsToggle").setAttribute("aria-pressed",String(lv>0));$("#contrastToggle").setAttribute("aria-pressed",String(contrast));$("#motionToggle").setAttribute("aria-pressed",String(motion));
+  }
+  $("#fsToggle").addEventListener("click",()=>{setStore(keys.fs,((Number(getStore(keys.fs,0))||0)+1)%3);apply();showToast(["Tamaño de texto normal","Texto ampliado","Texto muy ampliado"][Number(getStore(keys.fs,0))])});
+  $("#contrastToggle").addEventListener("click",()=>{setStore(keys.contrast,!getStore(keys.contrast,false));apply();showToast(getStore(keys.contrast,false)?"Alto contraste activado":"Contraste normal")});
+  $("#motionToggle").addEventListener("click",()=>{setStore(keys.motion,!getStore(keys.motion,window.matchMedia("(prefers-reduced-motion: reduce)").matches));apply();showToast(getStore(keys.motion,false)?"Movimiento reducido":"Movimiento restaurado")});
+  apply();
+}
+function initMenu(){
+  const t=$("#menuToggle"),n=$("#nav"),header=$(".header");
+  const isMobile=()=>matchMedia("(max-width: 900px)").matches;
+  const close=({restore=false}={})=>{
+    n.classList.remove("open");t.setAttribute("aria-expanded","false");
+    t.setAttribute("aria-label","Abrir menú");t.setAttribute("aria-controls","nav");
+    if(restore)t.focus();
+  };
+  const open=()=>{
+    n.classList.add("open");t.setAttribute("aria-expanded","true");
+    t.setAttribute("aria-label","Cerrar menú");
+    const first=n.querySelector("a");if(first)first.focus({preventScroll:true});
+  };
+  t.addEventListener("click",()=>n.classList.contains("open")?close():open());
+  n.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>close()));
+  document.addEventListener("keydown",e=>{
+    if(!n.classList.contains("open"))return;
+    if(e.key==="Escape"){e.preventDefault();close({restore:true});}
+    if(e.key==="Tab"){
+      const items=[...n.querySelectorAll("a")],first=items[0],last=items[items.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();t.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();t.focus();}
+    }
+  });
+  document.addEventListener("click",e=>{if(n.classList.contains("open")&&!e.target.closest("#nav,#menuToggle"))close();});
+  addEventListener("resize",()=>{if(!isMobile())close();});
+}
+function initCounters(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.dataset.motion==="reduce")return;
+  if(!("IntersectionObserver"in window))return;
+  const obs=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){const el=en.target,target=Number(el.dataset.count),suffix=el.dataset.suffix||"",start=performance.now(),duration=850;function tick(now){const p=Math.min((now-start)/duration,1),v=Math.round(target*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString("es-EC")+suffix;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick);obs.unobserve(el)}}),{threshold:.5});
+  $$(".stat__num[data-count]").forEach(el=>obs.observe(el));
+}
+function initExtras(){
+  $$("form.modal__body").forEach(f=>{f.noValidate=true;f.insertAdjacentHTML("afterbegin",'<p class="form-note"><span class="req" aria-hidden="true">*</span> Campo obligatorio</p><div class="form-summary" role="alert"></div>');});
+  $$("form.modal__body [required]").forEach(f=>{const l=f.closest(".form-field")?.querySelector("label");if(l)l.insertAdjacentHTML("beforeend",' <span class="req" aria-hidden="true">*</span>');});
+  document.addEventListener("focusout",e=>{const f=e.target;if(f.closest&&f.closest("form.modal__body")&&f.willValidate&&(f.value||f.closest(".has-error")))setErr(f,f.checkValidity()?"":MSG(f));});
+  document.addEventListener("input",e=>{const f=e.target;if(f.closest&&f.closest(".has-error"))setErr(f,f.checkValidity()?"":MSG(f));});
+  const n=$("#nav"),t=$("#menuToggle"),closeMenu=()=>{n.classList.remove("open");t.setAttribute("aria-expanded","false");t.setAttribute("aria-label","Abrir menú");};
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&n.classList.contains("open")){closeMenu();t.focus();}});
+  document.addEventListener("click",e=>{if(n.classList.contains("open")&&!e.target.closest("#nav,#menuToggle"))closeMenu();});
+  const hd=$(".header"),pg=$("#progress"),up=$("#toTop");let tick=false;
+  const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;hd.classList.toggle("is-scrolled",y>8);pg.style.transform=`scaleX(${h>0?y/h:0})`;up.classList.toggle("is-show",y>700);tick=false;};
+  addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true});onScroll();
+  up.addEventListener("click",()=>scrollTo({top:0,behavior:(matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.dataset.motion==="reduce")?"auto":"smooth"}));
+  const tt=$("#toast");["mouseenter","focusin"].forEach(ev=>tt.addEventListener(ev,()=>clearTimeout(showToast.timer)));tt.addEventListener("mouseleave",()=>{showToast.timer=setTimeout(hideToast,2500);});
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  initA11y();initMenu();initFilters();initRegister();initCounters();renderJobs();renderHeroJobs();renderBusinesses();observeReveal();initExtras();
+  $$('a[href="#registro"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openDialog("registerModal")}));
+  const sections=$$("main section[id]"),links=$$(".nav a");
+  if("IntersectionObserver"in window){const spy=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.removeAttribute("aria-current"));links.find(l=>l.getAttribute("href")==="#"+en.target.id)?.setAttribute("aria-current","page")}}),{rootMargin:"-45% 0px -50% 0px"});sections.forEach(s=>spy.observe(s));}
+});
+</script>
+</body>
+</html>
